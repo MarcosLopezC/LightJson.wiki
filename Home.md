@@ -1,8 +1,7 @@
-# Welcome to the LightJson wiki!
-
 LightJson is a minimalist JSON library designed to allow developers to easily encode and decode JSON messages without having to first define classes representing structure of the message.
-In fact, you do not need to know the structure of a JSON message to parse it with LightJson.
-You can parse and JSON message into an object representation and then query that object to discover the structure of the message on-the-fly.
+
+With LightJson you do not need to know the structure of a JSON message to parse it.
+You can parse a JSON message into an object representation and then query the object to discover the structure of the message on-the-fly.
 
 # What is JSON?
 

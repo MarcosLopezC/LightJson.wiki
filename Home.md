@@ -9,7 +9,7 @@ You can parse and JSON message into an object representation and then query that
 [**JSON** (JavaScript Object Notation)][wiki_json] is a lightweight data-interchance format created by [Douglas Crockford][wiki_douglas_crockford] in the early 2000s.
 The format is based on JavaScript's literal notation; which makes it relatively easy for humans to read and write.
 
-JSON is a standard language defined by [ECMA-404](ecma_404).
+JSON is a standard language defined by [ECMA-404][ecma_404].
 However, before the standard was published [json.org](https://www.json.org) was the authority on the format and is the technical reference used for the design of LightJson.
 
 JSON supports these data types: _boolean_, _number_, _string_, _object_, and _array_.

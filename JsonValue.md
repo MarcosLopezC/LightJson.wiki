@@ -1,60 +1,79 @@
-A `JsonValue` is an object that represents one of these JSON value types:
+## Overview
 
-- `Null`
-- `Boolean`
-- `Number`
-- `String`
-- `Object`
-- `Array`
+`LightJson.JsonValue` is a struct in the LightJson library, designed to represent a JSON value.
+It encapsulates various JSON data types such as _null_, _boolean_, _number_, _string_, _object_, and _array_.
 
-To determine which type of JSON value a `JsonValue` object represents you can either use the `JsonValue.Type` property; or one of the following helper properties:
 
-- `IsNull`
-- `IsBoolean`
-- `IsInteger`
-- `IsString`
-- `IsJsonObject`
-- `IsJsonArray`
+## Constructors
 
-There are useful properties to test whether a value is of a type not supported by JSON:
+- `public JsonValue(bool? value)`
+<br>Initializes a new instance of the `JsonValue` struct, representing a _boolean_ value.
 
-- `IsInteger`: Indicates whether a value is a `number` type and the number can be represented by a `System.Int32` value.
-- `IsDateTime`: Indicates whether a value is a `string` type and the string represents a `System.DateTime` value.
+- `public JsonValue(double? value)`
+<br>Initializes a new instance of the `JsonValue` struct, representing a _number_ value.
 
-# Type Conversion
+- `public JsonValue(string value)`
+<br>Initializes a new instance of the `JsonValue` struct, representing a _string_ value.
 
-A `JsonValue` can be converted form one type to another.
-The conversion rules are similar to those of the JavaScript language.
+- `public JsonValue(JsonObject value)`
+<br>Initializes a new instance of the `JsonValue` struct, representing a `JsonObject` value.
 
-Conversions are **implicit**.
-You don't have to use conversion operator.
-For example:
+- `public JsonValue(JsonArray value)`
+<br>Initializes a new instance of the `JsonValue` struct, representing a `JsonArray` value.
 
-```csharp
-// 10 gets implicitly converted to a JsonValue.
-JsonValue value = 10;
 
-// value gets implicitly converted to a String.
-string.IsNullOrEmpty(value);
-```
+## Properties
 
-You can use the following properties to convert a `JsonValue` to another type:
+- `public JsonValueType Type { get; }`
+<br>Gets the type of this `JsonValue`.
 
-- `AsBoolean`
-- `AsDateTime`
-- `AsInteger`
-- `AsJsonArray`
-- `AsJsonObject`
-- `AsNumber`
-- `AsObject`
-- `AsString`
+- `public bool IsNull { get; }`
+<br>Gets a value indicating whether this `JsonValue` is `null`.
 
-For example:
+- `public bool IsBoolean { get; }`
+<br>Gets a value indicating whether this `JsonValue` represents a _boolean_ value.
 
-```csharp
-// value represents the number 10
-JsonValue value = 10;
+- `public bool IsInteger { get; }`
+<br>Gets a value indicating whether this `JsonValue` represents an _integer_ value.
 
-// The Write method gets a string value "10".
-Console.Write(value.AsString);
-```
+- `public bool IsNumber { get; }`
+<br>Gets a value indicating whether this `JsonValue` represents a _number_.
+
+- `public bool IsString { get; }`
+<br>Gets a value indicating whether this `JsonValue` represents a _string_.
+
+- `public bool IsJsonObject { get; }`
+<br>Gets a value indicating whether this `JsonValue` is a `JsonObject`.
+
+- `public bool IsJsonArray { get; }`
+<br>Gets a value indicating whether this `JsonValue` is a `JsonArray`.
+
+- `public bool IsDateTime { get; }`
+<br>Gets a value indicating whether this `JsonValue` represents a `DateTime`.
+
+
+## Methods
+
+- `public JsonValue Parse(string text)`
+<br>Returns a `JsonValue` by parsing the given string.
+
+
+## Operators
+
+- `== Operator`
+<br>Returns a value indicating whether the two given `JsonValue` instances are equal.
+
+- `!= Operator`
+<br>Returns a value indicating whether the two given `JsonValue` instances are unequal.
+
+
+## Implicit Conversions
+
+The `JsonValue` struct provides implicit conversion operators for various data types such as `bool`, `int`, `double`, `string`, `JsonObject`, `JsonArray`, and `DateTime`.
+
+
+## Remarks
+
+`JsonValue` stores `DateTime` values as strings using ISO 8601 format since JSON does not define a `DateTime` type.
+The struct provides methods and operators for easy conversion between JSON data types and .NET data types.
+JsonValue is lightweight and designed for efficient handling of JSON data.
